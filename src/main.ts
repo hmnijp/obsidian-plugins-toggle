@@ -3,6 +3,12 @@ import { type PluginsToggleSettings, type PluginEntry, DEFAULT_SETTINGS, Plugins
 import { type AppWithInternals } from './types';
 import { PluginsTogglePopup } from './ui/popup';
 
+type HotkeyBinding = { modifiers: string | null; key: string | null };
+
+function cloneHotkeys(hotkeys: HotkeyBinding[]): HotkeyBinding[] {
+  return hotkeys.map(({ modifiers, key }) => ({ modifiers, key }));
+}
+
 export default class PluginsTogglePlugin extends Plugin {
   settings!: PluginsToggleSettings;
   popup: PluginsTogglePopup | null = null;
@@ -126,11 +132,11 @@ export default class PluginsTogglePlugin extends Plugin {
       try {
         const km = this.appInternal.hotkeyManager;
         if (km?.customKeys) {
-          const hotkeys = km.customKeys[this.getHotkeyId(id)] as { modifiers: string | null; key: string | null }[] | undefined;
+          const hotkeys = km.customKeys[this.getHotkeyId(id)] as HotkeyBinding[] | undefined;
           if (hotkeys && hotkeys.length > 0) {
             const entry = this.settings.managedPlugins[id];
             if (entry) {
-              entry.hotkeys = JSON.parse(JSON.stringify(hotkeys));
+              entry.hotkeys = cloneHotkeys(hotkeys);
             }
           }
         }
@@ -160,11 +166,11 @@ export default class PluginsTogglePlugin extends Plugin {
       if (fileData?.managedPlugins && typeof fileData.managedPlugins === 'object' && !Array.isArray(fileData.managedPlugins)) {
         for (const [id, fileEntry] of Object.entries(fileData.managedPlugins as Record<string, unknown>)) {
           const fe = fileEntry as Record<string, unknown>;
-          const fileHotkeys = fe.hotkeys as { modifiers: string | null; key: string | null }[] | undefined;
+          const fileHotkeys = fe.hotkeys as HotkeyBinding[] | undefined;
           if (fileHotkeys?.length) {
             const current = this.settings.managedPlugins[id];
             if (current) {
-              current.hotkeys = JSON.parse(JSON.stringify(fileHotkeys));
+              current.hotkeys = cloneHotkeys(fileHotkeys);
             }
           }
         }
