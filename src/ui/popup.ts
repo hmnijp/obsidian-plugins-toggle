@@ -1,16 +1,16 @@
 import { Setting, setIcon } from 'obsidian';
 import type { PluginManifest } from 'obsidian';
-import type PluginTogglePlugin from '../main';
+import type PluginsTogglePlugin from '../main';
 
-export class PluginTogglePopup {
-  plugin: PluginTogglePlugin;
+export class PluginsTogglePopup {
+  plugin: PluginsTogglePlugin;
   containerEl!: HTMLElement;
   private closeHandler!: (e: MouseEvent) => void;
   private keydownHandler!: (e: KeyboardEvent) => void;
   private showAll = false;
   private refocusShowAll = false;
 
-  constructor(plugin: PluginTogglePlugin) {
+  constructor(plugin: PluginsTogglePlugin) {
     this.plugin = plugin;
   }
 
@@ -30,8 +30,8 @@ export class PluginTogglePopup {
   }
 
   open() {
-    this.containerEl = document.body.createDiv({ cls: 'plugin-toggle-popup' });
-    this.containerEl.style.setProperty('--plugin-toggle-popup-scale', String(this.plugin.settings.popupScale ?? 1));
+    this.containerEl = document.body.createDiv({ cls: 'plugins-toggle-popup' });
+    this.containerEl.style.setProperty('--plugins-toggle-popup-scale', String(this.plugin.settings.popupScale ?? 1));
 
     this.render();
 
@@ -87,7 +87,7 @@ export class PluginTogglePopup {
       const setting = new Setting(this.containerEl)
         .setName(manifest.name || id);
 
-      const gearIcon = setting.controlEl.createSpan({ cls: 'plugin-toggle-gear' });
+      const gearIcon = setting.controlEl.createSpan({ cls: 'plugins-toggle-gear' });
       setIcon(gearIcon, 'settings');
       gearIcon.setAttribute('aria-label', 'Plugin settings');
       gearIcon.addEventListener('click', (e) => {
@@ -108,24 +108,24 @@ export class PluginTogglePopup {
               } else {
                 await plugins.disablePluginAndSave(id);
               }
-              setting.settingEl.removeClass('plugin-toggle-enabled');
-              setting.settingEl.removeClass('plugin-toggle-disabled');
-              setting.settingEl.addClass(value ? 'plugin-toggle-enabled' : 'plugin-toggle-disabled');
+              setting.settingEl.removeClass('plugins-toggle-enabled');
+              setting.settingEl.removeClass('plugins-toggle-disabled');
+              setting.settingEl.addClass(value ? 'plugins-toggle-enabled' : 'plugins-toggle-disabled');
             }),
         );
 
       if (isEnabled) {
-        setting.settingEl.addClass('plugin-toggle-enabled');
+        setting.settingEl.addClass('plugins-toggle-enabled');
       } else {
-        setting.settingEl.addClass('plugin-toggle-disabled');
+        setting.settingEl.addClass('plugins-toggle-disabled');
       }
     }
 
     if (this.plugin.settings.showSettingsRow) {
-      const footer = this.containerEl.createDiv({ cls: 'plugin-toggle-popup-footer' });
+      const footer = this.containerEl.createDiv({ cls: 'plugins-toggle-popup-footer' });
 
-      const left = footer.createDiv({ cls: 'plugin-toggle-popup-footer-left' });
-      const settingsButton = this.createIconButton(left, 'settings', 'Open plugin toggle settings');
+      const left = footer.createDiv({ cls: 'plugins-toggle-popup-footer-left' });
+      const settingsButton = this.createIconButton(left, 'settings', 'Open plugins toggle settings');
       settingsButton.addEventListener('click', (e) => {
         e.stopPropagation();
         const setting = this.plugin.appInternal.setting;
@@ -133,9 +133,9 @@ export class PluginTogglePopup {
         setting.openTabById(this.plugin.manifest.id);
         this.close();
       });
-      left.createSpan({ text: 'Plugin Toggle', cls: 'plugin-toggle-popup-footer-name' });
+      left.createSpan({ text: 'plugins-toggle', cls: 'plugins-toggle-popup-footer-name' });
 
-      const actions = footer.createDiv({ cls: 'plugin-toggle-popup-footer-actions' });
+      const actions = footer.createDiv({ cls: 'plugins-toggle-popup-footer-actions' });
       const showAllButton = this.createIconButton(
         actions,
         'list',
@@ -167,7 +167,7 @@ export class PluginTogglePopup {
 
   private createIconButton(parent: HTMLElement, icon: string, label: string): HTMLElement {
     const button = parent.createEl('button', {
-      cls: 'plugin-toggle-gear plugin-toggle-popup-footer-button',
+      cls: 'plugins-toggle-gear plugins-toggle-popup-footer-button',
       attr: { 'aria-label': label, type: 'button' },
     });
     setIcon(button, icon);

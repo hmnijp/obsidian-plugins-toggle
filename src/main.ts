@@ -1,11 +1,11 @@
 import { Plugin, setIcon } from 'obsidian';
-import { type PluginToggleSettings, type PluginEntry, DEFAULT_SETTINGS, PluginToggleSettingTab } from './settings';
+import { type PluginsToggleSettings, type PluginEntry, DEFAULT_SETTINGS, PluginsToggleSettingTab } from './settings';
 import { type AppWithInternals } from './types';
-import { PluginTogglePopup } from './ui/popup';
+import { PluginsTogglePopup } from './ui/popup';
 
-export default class PluginTogglePlugin extends Plugin {
-  settings!: PluginToggleSettings;
-  popup: PluginTogglePopup | null = null;
+export default class PluginsTogglePlugin extends Plugin {
+  settings!: PluginsToggleSettings;
+  popup: PluginsTogglePopup | null = null;
   registeredPluginIds: string[] = [];
 
   get appInternal(): AppWithInternals {
@@ -52,7 +52,7 @@ export default class PluginTogglePlugin extends Plugin {
           }
         }
       } catch {
-        console.warn('Plugin Toggle: failed to restore hotkeys for', pluginId);
+        console.warn('Plugins toggle: failed to restore hotkeys for', pluginId);
       }
     }
   }
@@ -81,14 +81,14 @@ export default class PluginTogglePlugin extends Plugin {
       callback: () => this.togglePopup(),
     });
 
-    this.addRibbonIcon('puzzle', 'Plugin toggle: open overlay', () => this.togglePopup());
+    this.addRibbonIcon('puzzle', 'Plugins toggle: open overlay', () => this.togglePopup());
 
     const item = this.addStatusBarItem();
     setIcon(item, 'puzzle');
     item.setAttribute('aria-label', 'Toggle plugins');
     item.addEventListener('click', () => this.togglePopup());
 
-    this.addSettingTab(new PluginToggleSettingTab(this.app, this));
+    this.addSettingTab(new PluginsToggleSettingTab(this.app, this));
   }
 
   onunload() {
@@ -99,7 +99,7 @@ export default class PluginTogglePlugin extends Plugin {
     if (this.popup) {
       this.popup.close();
     } else {
-      this.popup = new PluginTogglePopup(this);
+      this.popup = new PluginsTogglePopup(this);
       this.popup.open();
     }
   }
@@ -135,7 +135,7 @@ export default class PluginTogglePlugin extends Plugin {
           }
         }
       } catch {
-        console.warn('Plugin Toggle: failed to save hotkeys for', id);
+        console.warn('Plugins toggle: failed to save hotkeys for', id);
       }
     }
 
@@ -170,7 +170,7 @@ export default class PluginTogglePlugin extends Plugin {
         }
       }
     } catch (e) {
-      console.warn('Plugin Toggle: failed to reload settings', e);
+      console.warn('Plugins toggle: failed to reload settings', e);
     }
   }
 }

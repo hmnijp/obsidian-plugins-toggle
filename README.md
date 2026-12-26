@@ -1,6 +1,6 @@
-# Plugin Toggle
+# plugins-toggle
 
-Quickly enable and disable Obsidian plugins from the status bar.
+Quickly enable and disable plugins from the status bar.
 
 ## Features
 
@@ -13,7 +13,7 @@ Quickly enable and disable Obsidian plugins from the status bar.
 
 ## Usage
 
-1. Open **Settings → Plugin Toggle**.
+1. Open **Settings → plugins-toggle**.
 2. Enable the plugins you want to manage.
 3. Select the puzzle icon in the status bar to open the popup.
 
@@ -27,13 +27,13 @@ Select the toggle next to a plugin to enable or disable it.
 
 ## Installation
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/hmnijp/obsidian-plugin-toggle/releases).
-2. Copy them to `VaultFolder/.obsidian/plugins/plugin-toggle/`.
+1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/hmnijp/obsidian-plugins-toggle/releases).
+2. Copy them to `VaultFolder/.obsidian/plugins/plugins-toggle/`.
 3. Enable the plugin in **Settings → Community plugins**.
 
 ### BRAT
 
-If you have the [BRAT](https://obsidian.md/plugins?id=obsidian42-brat) plugin installed, add `https://github.com/hmnijp/obsidian-plugin-toggle` to the list of beta plugins.
+If you have the [BRAT](https://obsidian.md/plugins?id=obsidian42-brat) plugin installed, add `https://github.com/hmnijp/obsidian-plugins-toggle` to the list of beta plugins.
 
 ---
 

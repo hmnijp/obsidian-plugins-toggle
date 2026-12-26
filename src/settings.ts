@@ -1,27 +1,27 @@
 import { App, PluginSettingTab, Setting, setIcon, type SettingDefinitionItem, type SettingGroupItem } from 'obsidian';
-import type PluginTogglePlugin from './main';
+import type PluginsTogglePlugin from './main';
 
 export interface PluginEntry {
   toggle: boolean;
   hotkeys: { modifiers: string | null; key: string | null }[];
 }
 
-export interface PluginToggleSettings {
+export interface PluginsToggleSettings {
   managedPlugins: Record<string, PluginEntry>;
   showSettingsRow: boolean;
   popupScale: number;
 }
 
-export const DEFAULT_SETTINGS: PluginToggleSettings = {
+export const DEFAULT_SETTINGS: PluginsToggleSettings = {
   managedPlugins: {},
   showSettingsRow: true,
   popupScale: 1,
 };
 
-export class PluginToggleSettingTab extends PluginSettingTab {
-  plugin: PluginTogglePlugin;
+export class PluginsToggleSettingTab extends PluginSettingTab {
+  plugin: PluginsTogglePlugin;
 
-  constructor(app: App, plugin: PluginTogglePlugin) {
+  constructor(app: App, plugin: PluginsTogglePlugin) {
     super(app, plugin);
     this.plugin = plugin;
     this.icon = 'puzzle';
@@ -48,7 +48,7 @@ export class PluginToggleSettingTab extends PluginSettingTab {
         searchable: false,
         render: (setting: Setting) => {
           setting.settingEl.empty();
-          setting.settingEl.addClass('plugin-toggle-settings-desc');
+          setting.settingEl.addClass('plugins-toggle-settings-desc');
           setting.settingEl.createEl('p', {
             text: 'Select plugins that will appear in the quick toggle popup. Only checked plugins are shown in the status bar overlay.',
           });
@@ -64,7 +64,7 @@ export class PluginToggleSettingTab extends PluginSettingTab {
         type: 'group',
         id: 'popup',
         heading: 'Popup',
-        cls: 'plugin-toggle-settings-block',
+        cls: 'plugins-toggle-settings-block',
         items: [
           {
             name: 'Show settings row',
@@ -73,7 +73,7 @@ export class PluginToggleSettingTab extends PluginSettingTab {
           },
           {
             name: 'Popup scale',
-            desc: 'Scale of the plugin toggle popup.',
+            desc: 'Scale of the popup.',
             control: { type: 'slider', key: 'popupScale', min: 0.75, max: 1.5, step: 0.05 },
           },
         ],
@@ -107,12 +107,12 @@ export class PluginToggleSettingTab extends PluginSettingTab {
       href: `obsidian://show-plugin?id=${id}`,
     });
 
-    setting.settingEl.addClass(isEnabled ? 'plugin-toggle-enabled' : 'plugin-toggle-disabled');
+    setting.settingEl.addClass(isEnabled ? 'plugins-toggle-enabled' : 'plugins-toggle-disabled');
 
-    const indicator = setting.settingEl.createSpan({ cls: 'plugin-toggle-indicator' });
+    const indicator = setting.settingEl.createSpan({ cls: 'plugins-toggle-indicator' });
     setting.settingEl.prepend(indicator);
 
-    const gearIcon = setting.controlEl.createSpan({ cls: 'plugin-toggle-gear' });
+    const gearIcon = setting.controlEl.createSpan({ cls: 'plugins-toggle-gear' });
     setIcon(gearIcon, 'settings');
     gearIcon.setAttribute('aria-label', 'Plugin settings');
     gearIcon.addEventListener('click', () => {
