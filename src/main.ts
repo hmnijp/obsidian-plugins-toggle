@@ -52,7 +52,7 @@ export default class PluginsTogglePlugin extends Plugin {
           }
         }
       } catch {
-        console.warn('Plugins toggle: failed to restore hotkeys for', pluginId);
+        console.warn('Plugins Toggle: failed to restore hotkeys for', pluginId);
       }
     }
   }
@@ -135,7 +135,7 @@ export default class PluginsTogglePlugin extends Plugin {
           }
         }
       } catch {
-        console.warn('Plugins toggle: failed to save hotkeys for', id);
+        console.warn('Plugins Toggle: failed to save hotkeys for', id);
       }
     }
 
@@ -170,7 +170,7 @@ export default class PluginsTogglePlugin extends Plugin {
         }
       }
     } catch (e) {
-      console.warn('Plugins toggle: failed to reload settings', e);
+      console.warn('Plugins Toggle: failed to reload settings', e);
     }
   }
 }

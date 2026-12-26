@@ -1,6 +1,6 @@
 {
 	"id": "plugins-toggle",
-	"name": "plugins-toggle",
+	"name": "Plugins Toggle",
 	"version": "1.2.0",
 	"minAppVersion": "1.13.0",
 	"description": "Quickly enable and disable plugins from the status bar.",

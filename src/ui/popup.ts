@@ -133,7 +133,7 @@ export class PluginsTogglePopup {
         setting.openTabById(this.plugin.manifest.id);
         this.close();
       });
-      left.createSpan({ text: 'plugins-toggle', cls: 'plugins-toggle-popup-footer-name' });
+      left.createSpan({ text: 'Plugins Toggle', cls: 'plugins-toggle-popup-footer-name' });
 
       const actions = footer.createDiv({ cls: 'plugins-toggle-popup-footer-actions' });
       const showAllButton = this.createIconButton(

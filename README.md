@@ -1,4 +1,4 @@
-# plugins-toggle
+# Plugins Toggle
 
 Quickly enable and disable plugins from the status bar.
 
@@ -13,7 +13,7 @@ Quickly enable and disable plugins from the status bar.
 
 ## Usage
 
-1. Open **Settings → plugins-toggle**.
+1. Open **Settings → Plugins Toggle**.
 2. Enable the plugins you want to manage.
 3. Select the puzzle icon in the status bar to open the popup.
 
